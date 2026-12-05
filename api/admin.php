@@ -289,7 +289,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
 
         if ($action === 'toggle_stock') {
             $product_id = (int)$_POST['product_id'];
-            $is_available = (int)$_POST['is_available'];
+           $is_available = filter_var($_POST['is_available'], FILTER_VALIDATE_BOOLEAN) ? 'true' : 'false';
             $stmt = $pdo->prepare("UPDATE products SET is_available = ? WHERE id = ?");
             $stmt->execute([$is_available, $product_id]);
 
@@ -309,7 +309,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             $cat = $cat_stmt->fetch();
             $category_id = $cat['id'] ?? 1;
 
-            $stmt = $pdo->prepare("INSERT INTO products (category_id, name, type, price, description, image_url, is_available) VALUES (?, ?, ?, ?, ?, ?, 1)");
+$stmt = $pdo->prepare("INSERT INTO products (category_id, name, type, price, description, image_url, is_available) VALUES (?, ?, ?, ?, ?, ?, TRUE)");
             $stmt->execute([$category_id, $name, $type, $price, $desc, $img]);
 
             echo json_encode(['success' => true, 'message' => "Produk \"{$name}\" berhasil ditambahkan ke katalog!"]);
